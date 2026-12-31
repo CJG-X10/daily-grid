@@ -143,4 +143,793 @@
     }
 
     textarea {
-      width:
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 70px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+
+    .primary-btn:active { opacity: 0.9; }
+
+    /* Grid View */
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pill {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .grid-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .year-grid {
+      display: grid;
+      grid-template-columns: 28px repeat(12, minmax(22px, 1fr));
+      gap: 3px;
+      min-width: 320px;
+    }
+
+    .g-head {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      padding-bottom: 4px;
+    }
+
+    .g-day {
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 4px;
+    }
+
+    .g-cell {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      background: var(--empty-cell);
+      cursor: pointer;
+      border: 1px solid rgba(15, 23, 42, 0.04);
+    }
+
+    .g-cell.invalid {
+      background: transparent;
+      border: none;
+      cursor: default;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    /* Photos View */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .photo-slot {
+      background: var(--bg);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-slot .placeholder {
+      padding: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .photo-slot .slot-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+    }
+
+    .photo-slot input[type="file"] { display: none; }
+
+    .week-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .week-row input[type="week"] {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+    }
+
+    .gallery-item {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    .gallery-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    /* Bottom Nav */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 8px calc(8px + var(--safe-bottom));
+      z-index: 20;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    nav button.active { color: var(--accent); }
+    nav button .ico { font-size: 18px; line-height: 1; }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Daily Grid</h1>
+      <div class="subtitle" id="headerSubtitle">2026–2027 Tracker</div>
+    </div>
+    <select id="yearSelect" class="icon-btn" aria-label="Select year"></select>
+  </header>
+
+  <main>
+    <!-- TODAY CHECK-IN VIEW -->
+    <section id="view-today" class="view active">
+      <div class="card">
+        <div class="date-row">
+          <strong style="font-size:15px;">Check-in Date</strong>
+          <input type="date" id="logDate" />
+        </div>
+        <div id="questionsContainer"></div>
+        <div class="q-block">
+          <div class="q-label">Quick Note <span class="val">Optional</span></div>
+          <textarea id="dayNote" placeholder="One highlight or thought from today..."></textarea>
+        </div>
+        <button class="primary-btn" id="saveDayBtn">Save Today's Entry</button>
+      </div>
+    </section>
+
+    <!-- GRID VIEW -->
+    <section id="view-grid" class="view">
+      <div class="pills" id="gridTabs"></div>
+      <div class="card">
+        <div class="grid-wrap">
+          <div class="year-grid" id="yearGrid"></div>
+        </div>
+        <div class="legend" id="gridLegend"></div>
+      </div>
+    </section>
+
+    <!-- WEEKLY PHOTOS VIEW -->
+    <section id="view-photos" class="view">
+      <div class="card">
+        <div class="week-row">
+          <strong style="font-size:15px;">Week</strong>
+          <input type="week" id="photoWeek" />
+        </div>
+        <div class="photo-grid">
+          <label class="photo-slot" id="slotFriends">
+            <input type="file" accept="image/*" id="inputFriends" />
+            <div class="placeholder">Tap to add<br>Friends / Family</div>
+            <div class="slot-badge">Friends / Family</div>
+          </label>
+          <label class="photo-slot" id="slotAny">
+            <input type="file" accept="image/*" id="inputAny" />
+            <div class="placeholder">Tap to add<br>Anything Else</div>
+            <div class="slot-badge">Anything Else</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong style="font-size:15px;">Saved Weeks</strong>
+        <div id="photoGallery" style="margin-top:8px; color:var(--muted); font-size:13px;">No photos saved yet.</div>
+      </div>
+    </section>
+
+    <!-- BACKUP / SETTINGS VIEW -->
+    <section id="view-backup" class="view">
+      <div class="card">
+        <strong style="font-size:16px;">Backup & Restore</strong>
+        <p style="font-size:13px; color:var(--muted); line-height:1.45; margin:8px 0 14px;">
+          All entries and compressed photos are stored privately on your iPhone using IndexedDB. Export a JSON backup occasionally so you never lose your history.
+        </p>
+        <button class="primary-btn" id="exportBtn" style="margin-top:0;">Export Backup (JSON)</button>
+        <label class="primary-btn" style="display:block; text-align:center; background:#e2e8f0; color:#0f172a; margin-top:10px;">
+          Restore from Backup (JSON)
+          <input type="file" accept="application/json" id="importInput" style="display:none;" />
+        </label>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">Storage Summary</strong>
+        <div id="storageStats" style="font-size:13px; color:var(--muted); margin-top:6px;">Calculating...</div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="active" data-tab="today"><span class="ico">✓</span>Today</button>
+    <button data-tab="grid"><span class="ico">▦</span>Grids</button>
+    <button data-tab="photos"><span class="ico">▣</span>Photos</button>
+    <button data-tab="backup"><span class="ico">⇅</span>Backup</button>
+  </nav>
+
+  <div class="toast" id="toast">Saved</div>
+
+  <script>
+    // =========================================================================
+    // YOUR 5 CUSTOM DAILY QUESTIONS & DISTINCT COLOR FAMILIES
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: "left_house",
+        label: "Days Left House",
+        options: [
+          { value: 1, name: "Never left",     color: "#e2e8f0", text: "#334155" },
+          { value: 2, name: "Home (workout)", color: "#bae6fd", text: "#0c4a6e" },
+          { value: 3, name: "In town",        color: "#38bdf8", text: "#082f49" },
+          { value: 4, name: "Out of state",   color: "#0284c7", text: "#ffffff" },
+          { value: 5, name: "Out of country", color: "#0f766e", text: "#ffffff" }
+        ]
+      },
+      {
+        id: "washed_hair",
+        label: "Days Washed Hair",
+        options: [
+          { value: 1, name: "No",  color: "#fef3c7", text: "#78350f" },
+          { value: 2, name: "Yes", color: "#f97316", text: "#ffffff" }
+        ]
+      },
+      {
+        id: "heat_training",
+        label: "Heat Training",
+        options: [
+          { value: 1, name: "None",    color: "#f1f5f9", text: "#475569" },
+          { value: 2, name: "Hot Tub", color: "#38bdf8", text: "#082f49" },
+          { value: 3, name: "Sauna",   color: "#fb923c", text: "#ffffff" }
+        ]
+      },
+      {
+        id: "mood",
+        label: "Mood for Day",
+        options: [
+          { value: 1, name: "Great",    color: "#f97316", text: "#ffffff" }, // Pretty warm orange
+          { value: 2, name: "Average",  color: "#60a5fa", text: "#ffffff" }, // Pleasant blue
+          { value: 3, name: "Stressed", color: "#a855f7", text: "#ffffff" }, // Dusty plum
+          { value: 4, name: "Sad",      color: "#475569", text: "#ffffff" }, // Deep slate blue
+          { value: 5, name: "Angry",    color: "#c2410c", text: "#ffffff" }  // Burnt terracotta orange
+        ]
+      },
+      {
+        id: "protein",
+        label: "Protein Target (g)",
+        options: [
+          { value: 1, name: "Under 40", color: "#f1f5f9", text: "#475569" },
+          { value: 2, name: "40–80",    color: "#bbf7d0", text: "#14532d" },
+          { value: 3, name: "80–120",   color: "#22c55e", text: "#052e16" },
+          { value: 4, name: "120+",     color: "#0f766e", text: "#ffffff" }
+        ]
+      }
+    ];
+
+    const MONTHS = ["J","F","M","A","M","J","J","A","S","O","N","D"];
+
+    // =========================================================================
+    // INDEXEDDB SETUP
+    // =========================================================================
+    const DB_NAME = "DailyGridDB";
+    const DB_VERSION = 1;
+    let db = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains("days")) d.createObjectStore("days", { keyPath: "date" });
+          if (!d.objectStoreNames.contains("photos")) d.createObjectStore("photos", { keyPath: "week" });
+        };
+        req.onsuccess = () => { db = req.result; resolve(db); };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbGet(store, key) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(store, "readonly");
+        const req = tx.objectStore(store).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbPut(store, val) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(store, "readwrite");
+        tx.objectStore(store).put(val);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function idbGetAll(store) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(store, "readonly");
+        const req = tx.objectStore(store).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function currentISOWeek() {
+      const d = new Date();
+      const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      const dayNum = date.getUTCDay() || 7;
+      date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+      return `${date.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+    }
+
+    function compressImage(file, maxWidth = 1000, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // APP STATE & RENDERING
+    // =========================================================================
+    let currentAnswers = {};
+    let activeGridQ = QUESTIONS[0].id;
+    let selectedYear = new Date().getFullYear();
+
+    function initYearSelect() {
+      const sel = document.getElementById("yearSelect");
+      const now = new Date().getFullYear();
+      [now - 1, now, now + 1].forEach((y) => {
+        const opt = document.createElement("option");
+        opt.value = y;
+        opt.textContent = y;
+        if (y === selectedYear) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", () => {
+        selectedYear = Number(sel.value);
+        document.getElementById("headerSubtitle").textContent = `${selectedYear} Pixel Grid`;
+        renderGrid();
+      });
+      document.getElementById("headerSubtitle").textContent = `${selectedYear} Pixel Grid`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      QUESTIONS.forEach((q) => {
+        const chosen = currentAnswers[q.id];
+        const chosenOpt = q.options.find(o => o.value === chosen);
+        const block = document.createElement("div");
+        block.className = "q-block";
+        block.innerHTML = `<div class="q-label">${q.label} <span class="val">${chosenOpt ? chosenOpt.name : "Not set"}</span></div>`;
+        const row = document.createElement("div");
+        row.className = "options-row";
+        row.style.gridTemplateColumns = `repeat(${q.options.length}, 1fr)`;
+        q.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn" + (chosen === opt.value ? " selected" : "");
+          btn.style.background = opt.color;
+          btn.style.color = opt.text || "#0f172a";
+          btn.textContent = opt.name;
+          btn.onclick = () => {
+            currentAnswers[q.id] = opt.value;
+            renderQuestions();
+          };
+          row.appendChild(btn);
+        });
+        block.appendChild(row);
+        container.appendChild(block);
+      });
+    }
+
+    async function loadDay(dateStr) {
+      const existing = await idbGet("days", dateStr);
+      currentAnswers = existing ? { ...existing.answers } : {};
+      document.getElementById("dayNote").value = existing ? (existing.note || "") : "";
+      renderQuestions();
+    }
+
+    function renderGridTabs() {
+      const wrap = document.getElementById("gridTabs");
+      wrap.innerHTML = "";
+      QUESTIONS.forEach((q) => {
+        const pill = document.createElement("button");
+        pill.className = "pill" + (q.id === activeGridQ ? " active" : "");
+        pill.textContent = q.label;
+        pill.onclick = () => {
+          activeGridQ = q.id;
+          renderGridTabs();
+          renderGrid();
+        };
+        wrap.appendChild(pill);
+      });
+    }
+
+    async function renderGrid() {
+      const q = QUESTIONS.find(item => item.id === activeGridQ);
+      const allDays = await idbGetAll("days");
+      const dayMap = {};
+      allDays.forEach(d => { dayMap[d.date] = d; });
+
+      const grid = document.getElementById("yearGrid");
+      grid.innerHTML = "";
+
+      grid.appendChild(document.createElement("div"));
+      MONTHS.forEach(m => {
+        const h = document.createElement("div");
+        h.className = "g-head";
+        h.textContent = m;
+        grid.appendChild(h);
+      });
+
+      for (let day = 1; day <= 31; day++) {
+        const dLabel = document.createElement("div");
+        dLabel.className = "g-day";
+        dLabel.textContent = day;
+        grid.appendChild(dLabel);
+
+        for (let m = 0; m < 12; m++) {
+          const cell = document.createElement("div");
+          const daysInMonth = new Date(selectedYear, m + 1, 0).getDate();
+          if (day > daysInMonth) {
+            cell.className = "g-cell invalid";
+          } else {
+            cell.className = "g-cell";
+            const dateStr = `${selectedYear}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+            const entry = dayMap[dateStr];
+            const val = entry && entry.answers ? entry.answers[q.id] : null;
+            const opt = q.options.find(o => o.value === val);
+            if (opt) cell.style.background = opt.color;
+            cell.title = `${dateStr}: ${opt ? opt.name : "No entry"}`;
+            cell.onclick = () => {
+              document.getElementById("logDate").value = dateStr;
+              loadDay(dateStr);
+              switchTab("today");
+            };
+          }
+          grid.appendChild(cell);
+        }
+      }
+
+      const legend = document.getElementById("gridLegend");
+      legend.innerHTML = q.options.map(o =>
+        `<div class="legend-item"><span class="legend-dot" style="background:${o.color}"></span>${o.name}</div>`
+      ).join("");
+    }
+
+    async function renderWeekPhotos(weekStr) {
+      const rec = (await idbGet("photos", weekStr)) || { week: weekStr };
+      const updateSlot = (slotId, imgData, label) => {
+        const slot = document.getElementById(slotId);
+        const input = slot.querySelector("input");
+        slot.innerHTML = "";
+        slot.appendChild(input);
+        if (imgData) {
+          const img = document.createElement("img");
+          img.src = imgData;
+          slot.appendChild(img);
+        } else {
+          const ph = document.createElement("div");
+          ph.className = "placeholder";
+          ph.innerHTML = `Tap to add<br>${label}`;
+          slot.appendChild(ph);
+        }
+        const badge = document.createElement("div");
+        badge.className = "slot-badge";
+        badge.textContent = label;
+        slot.appendChild(badge);
+      };
+
+      updateSlot("slotFriends", rec.friends, "Friends / Family");
+      updateSlot("slotAny", rec.any, "Anything Else");
+    }
+
+    async function renderGallery() {
+      const all = (await idbGetAll("photos")).sort((a, b) => b.week.localeCompare(a.week));
+      const wrap = document.getElementById("photoGallery");
+      if (!all.length) {
+        wrap.innerHTML = "No photos saved yet.";
+        return;
+      }
+      wrap.innerHTML = "";
+      all.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "gallery-item";
+        div.innerHTML = `
+          <div class="gallery-title">${item.week}</div>
+          <div class="photo-grid">
+            ${item.friends ? `<div class="photo-slot" style="border:none;"><img src="${item.friends}" /><div class="slot-badge">Friends / Family</div></div>` : `<div class="photo-slot"><div class="placeholder">No photo</div></div>`}
+            ${item.any ? `<div class="photo-slot" style="border:none;"><img src="${item.any}" /><div class="slot-badge">Anything Else</div></div>` : `<div class="photo-slot"><div class="placeholder">No photo</div></div>`}
+          </div>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    async function updateStorageStats() {
+      const days = await idbGetAll("days");
+      const photos = await idbGetAll("photos");
+      let photoCount = 0;
+      photos.forEach(p => { if (p.friends) photoCount++; if (p.any) photoCount++; });
+      document.getElementById("storageStats").textContent = `${days.length} daily logs and ${photoCount} weekly photos stored on this device.`;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${tab}`).classList.add("active");
+      document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      if (tab === "grid") renderGrid();
+      if (tab === "photos") {
+        renderWeekPhotos(document.getElementById("photoWeek").value);
+        renderGallery();
+      }
+      if (tab === "backup") updateStorageStats();
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    (async function init() {
+      await openDB();
+      initYearSelect();
+
+      const dateInput = document.getElementById("logDate");
+      dateInput.value = todayISO();
+      await loadDay(dateInput.value);
+      dateInput.addEventListener("change", () => loadDay(dateInput.value));
+
+      document.getElementById("saveDayBtn").onclick = async () => {
+        const dateStr = dateInput.value;
+        await idbPut("days", {
+          date: dateStr,
+          answers: currentAnswers,
+          note: document.getElementById("dayNote").value.trim(),
+          updatedAt: new Date().toISOString()
+        });
+        showToast("Saved!");
+      };
+
+      const weekInput = document.getElementById("photoWeek");
+      weekInput.value = currentISOWeek();
+      weekInput.addEventListener("change", () => renderWeekPhotos(weekInput.value));
+
+      const handlePhotoUpload = async (field, file) => {
+        if (!file) return;
+        const weekStr = weekInput.value;
+        const compressed = await compressImage(file);
+        const rec = (await idbGet("photos", weekStr)) || { week: weekStr };
+        rec[field] = compressed;
+        rec.updatedAt = new Date().toISOString();
+        await idbPut("photos", rec);
+        await renderWeekPhotos(weekStr);
+        await renderGallery();
+        showToast("Photo saved");
+      };
+
+      document.getElementById("inputFriends").addEventListener("change", (e) => handlePhotoUpload("friends", e.target.files[0]));
+      document.getElementById("inputAny").addEventListener("change", (e) => handlePhotoUpload("any", e.target.files[0]));
+
+      document.getElementById("exportBtn").onclick = async () => {
+        const days = await idbGetAll("days");
+        const photos = await idbGetAll("photos");
+        const payload = JSON.stringify({ exportedAt: new Date().toISOString(), days, photos }, null, 2);
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `daily-grid-backup-${todayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup exported");
+      };
+
+      document.getElementById("importInput").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          if (Array.isArray(data.days)) {
+            for (const d of data.days) await idbPut("days", d);
+          }
+          if (Array.isArray(data.photos)) {
+            for (const p of data.photos) await idbPut("photos", p);
+          }
+          await loadDay(dateInput.value);
+          await updateStorageStats();
+          showToast("Backup restored");
+        } catch (err) {
+          showToast("Invalid backup file");
+        }
+      });
+
+      document.querySelectorAll("nav button").forEach(btn => {
+        btn.onclick = () => switchTab(btn.dataset.tab);
+      });
+
+      renderGridTabs();
+    })();
+  </script>
+</body>
+</html>
